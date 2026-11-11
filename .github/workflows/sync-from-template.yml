@@ -34,7 +34,7 @@ jobs:
             echo "template.repo not found or empty" >&2
             exit 1
           fi
-          if [ "$(wc -l < template.repo)" -ne 1 ]; then
+          if [ "$(awk 'END {print NR}' template.repo)" -ne 1 ]; then
             echo "template.repo must contain exactly one line" >&2
             exit 1
           fi
@@ -145,7 +145,7 @@ jobs:
       - name: Apply updates from template per include.list
         shell: sh
         run: |
-          rsync -av \
+          rsync -avc \
             --include-from=include.list \
             --exclude='*' \
             --delete-after \
@@ -171,14 +171,20 @@ jobs:
 
             # Additional safety: ensure path resolves within repo
             full_path="repo/$path"
+
+            # Skip missing paths, but retain dangling symlinks for validation.
+            if [ ! -e "$full_path" ] && [ ! -L "$full_path" ]; then
+              continue
+            fi
+
             repo_path="$(realpath "repo" 2>/dev/null)/"
-            full_resolved="$(realpath "$full_path" 2>/dev/null)"
+            full_resolved="$(realpath -m "$full_path" 2>/dev/null)"
             if [ "${full_resolved#"$repo_path"}" = "$full_resolved" ]; then
               echo "ERROR: Path outside repo: $path" >&2
               exit 1
             fi
 
-            rm -rfv -- "repo/$path" || true
+            rm -rfv -- "repo/$path"
           done < delete.list
 
       - name: Commit and push changes
