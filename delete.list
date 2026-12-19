@@ -1,1 +1,4 @@
 .github/workflows/sync-from-template.yaml
+.github/workflows/semantic.yml
+.github/workflows/semantic.yaml
+.github/workflows/assign-pr.yaml
