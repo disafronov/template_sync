@@ -2,6 +2,7 @@ disafronov/template_sync-ansible_project
 disafronov/template_sync-ansible_role
 disafronov/template_sync-basic
 disafronov/template_sync-semantic-basic
+disafronov/template_sync-semantic-debian
 disafronov/template_sync-semantic-docker
 disafronov/template_sync-semantic-npm
 disafronov/template_sync-semantic-shell
