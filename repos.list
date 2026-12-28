@@ -5,6 +5,7 @@ disafronov/template_sync-semantic-basic
 disafronov/template_sync-semantic-debian
 disafronov/template_sync-semantic-docker
 disafronov/template_sync-semantic-npm
+disafronov/template_sync-semantic-pypi
 disafronov/template_sync-semantic-shell
 disafronov/template_sync-template_sync
 disafronov/update_list-sync
